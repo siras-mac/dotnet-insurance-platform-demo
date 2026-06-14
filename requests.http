@@ -1,0 +1,50 @@
+### Insurance Platform Demo — sample requests
+### Use with the VS Code "REST Client" extension or JetBrains HTTP client.
+@host = http://localhost:8080
+
+### 1) Login (seeded admin account) — copy the accessToken into @token below
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "admin@demo.local", "password": "Admin@123" }
+
+###
+@token = PASTE_ACCESS_TOKEN_HERE
+
+### 2) List customers (pick a customerId for the next step)
+GET {{host}}/api/customers
+Authorization: Bearer {{token}}
+
+### 3) Create a quote
+POST {{host}}/api/quotes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "customerId": "PASTE_CUSTOMER_ID",
+  "productType": "Motor",
+  "coverageAmount": 500000,
+  "durationMonths": 12,
+  "riskFactor": 1.2
+}
+
+### 4) Issue a policy from the quote
+POST {{host}}/api/policies
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "quoteId": "PASTE_QUOTE_ID" }
+
+### 5) Pay the premium (mock gateway) — activates the policy
+POST {{host}}/api/policies/PASTE_POLICY_ID/payments
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "method": "credit_card" }
+
+### 6) List policies
+GET {{host}}/api/policies
+Authorization: Bearer {{token}}
+
+### Health check (no auth)
+GET {{host}}/health

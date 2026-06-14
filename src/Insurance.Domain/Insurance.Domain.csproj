@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!--
+    Domain layer: the innermost ring of the Clean Architecture.
+    It has NO dependencies on other projects or infrastructure packages.
+    Only enterprise entities, value objects, enums and pure domain logic live here.
+  -->
+
+</Project>
